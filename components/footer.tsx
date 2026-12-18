@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { regulatoryAreas, regulatoryHref } from "@/lib/regulatory-data"
 
 const footerLinks = {
   services: [
@@ -7,12 +8,13 @@ const footerLinks = {
     { label: "Assessoria Industrial", href: "/servicos/assessoria-industrial" },
     { label: "Gestão de Produção", href: "/servicos/gestao-producao" },
     { label: "Assessoria Regulatória", href: "/servicos/assessoria-regulatoria" },
+    ...regulatoryAreas.map(area => ({ label: area.label, href: regulatoryHref(area.slug) })),
     { label: "Rotulagem", href: "/servicos/rotulagem" },
   ],
   company: [
-    { label: "Quem Somos", href: "#quem-somos" },
-    { label: "Serviços", href: "#servicos" },
-    { label: "Contato", href: "#contato" },
+    { label: "Quem Somos", href: "/quem-somos" },
+    { label: "Serviços", href: "/#servicos" },
+    { label: "Contato", href: "/contato" },
   ],
 }
 
@@ -148,3 +150,4 @@ export function Footer() {
     </footer>
   )
 }
+

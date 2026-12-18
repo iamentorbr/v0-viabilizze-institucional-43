@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import Image from "next/image"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { RegulatoryAreas } from "@/components/regulatory-areas"
 import { ArrowLeft, CheckCircle, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { services, getServiceBySlug } from "@/lib/services-data"
@@ -42,35 +44,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/icone-transparente-kmBsGL4v9zcX6PmVsbtYap3tOnHeve.png"
-                alt="Viabilizze"
-                width={40}
-                height={40}
-                className="h-10 w-auto"
-              />
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/viabilize-logo-transprnt-METaVIlgFhCWg9emMHHqpIrXOMBJYK.png"
-                alt="Viabilizze"
-                width={140}
-                height={32}
-                className="h-8 w-auto hidden sm:block"
-              />
-            </Link>
-            <Link href="/#servicos">
-              <Button variant="outline" size="sm" className="gap-2">
-                <ArrowLeft className="w-4 h-4" />
-                Voltar aos Serviços
-              </Button>
-            </Link>
-          </div>
+      <Header sticky />
+      <div className="border-b border-border">
+        <div className="container mx-auto px-4 lg:px-8 py-4">
+          <Link href="/#servicos" className="inline-flex gap-2 items-center text-sm text-muted-foreground hover:text-primary">
+            <ArrowLeft className="w-4 h-4" /> Voltar aos Serviços
+          </Link>
         </div>
-      </header>
+      </div>
 
       {/* Hero Section */}
       <section className="py-16 lg:py-24 bg-secondary">
@@ -88,6 +69,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {slug === "assessoria-regulatoria" && <RegulatoryAreas />}
 
       {/* Features */}
       <section className="py-16 lg:py-20">
@@ -221,26 +204,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 bg-secondary border-t border-border">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2">
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/icone-transparente-kmBsGL4v9zcX6PmVsbtYap3tOnHeve.png"
-                alt="Viabilizze"
-                width={32}
-                height={32}
-                className="h-8 w-auto"
-              />
-              <span className="text-secondary-foreground font-semibold">Viabilizze</span>
-            </div>
-            <p className="text-sm text-secondary-foreground/60">
-              © {new Date().getFullYear()} Viabilizze Assessoria Industrial. Todos os direitos reservados.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   )
 }
+

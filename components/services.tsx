@@ -12,7 +12,7 @@ export function Services() {
   const coPackerService = services.find((service) => service.slug === "co-packer")
 
   return (
-    <section id="servicos" className="py-20 lg:py-32 bg-background">
+    <section id="servicos" className="scroll-mt-24 py-20 lg:py-32 bg-background">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -163,3 +163,4 @@ export function Services() {
     </section>
   )
 }
+

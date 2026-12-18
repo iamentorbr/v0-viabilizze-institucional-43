@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { DesktopServicesMenu, MobileServicesMenu } from "@/components/regulatory-menu"
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -15,11 +16,11 @@ const navItems = [
   { label: "Contato", href: "/contato" },
 ]
 
-export function Header() {
+export function Header({ sticky = false }: { sticky?: boolean } = {}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className={`${sticky ? "sticky" : "fixed"} top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border`}>
       <div className="container mx-auto px-4 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
@@ -41,8 +42,8 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navItems.map((item) => (
+          <nav aria-label="Menu principal" className="hidden xl:flex items-center gap-6">
+            {navItems.map((item) => item.href === "/#servicos" ? <DesktopServicesMenu key={item.href} /> : (
               <Link
                 key={item.href}
                 href={item.href}
@@ -58,7 +59,7 @@ export function Header() {
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <a href="https://wa.me/5518997086083?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Viabilizze." target="_blank" rel="noopener noreferrer">Fale Conosco</a>
             </Button>
@@ -66,9 +67,11 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2"
+            className="xl:hidden p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -76,9 +79,9 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-border">
+          <nav id="mobile-navigation" className="xl:hidden py-4 border-t border-border max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
             <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
+              {navItems.map((item) => item.href === "/#servicos" ? <MobileServicesMenu key={item.href} onNavigate={() => setMobileMenuOpen(false)} /> : (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -104,3 +107,4 @@ export function Header() {
     </header>
   )
 }
+
