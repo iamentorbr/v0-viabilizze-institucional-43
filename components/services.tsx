@@ -23,7 +23,7 @@ export function Services() {
             Nossos <span className="text-primary">Serviços</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Soluções completas para impulsionar sua indústria de bebidas com excelência e conformidade.
+            Soluções técnicas e regulatórias para implantação, regularização, desenvolvimento e gestão de indústrias de alimentos e bebidas.
           </p>
         </div>
 

@@ -54,7 +54,7 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-sm text-secondary-foreground/70 leading-relaxed">
-              Assessoria especializada em indústria de bebidas. Transformamos desafios em oportunidades de crescimento.
+              Assessoria industrial e regulatória especializada em alimentos e bebidas, da viabilidade à conformidade industrial.
             </p>
           </div>
 

@@ -44,10 +44,11 @@ export default function BlogPage() {
         <div className="container mx-auto px-4 lg:px-8">
           <p className="text-primary text-sm uppercase font-semibold tracking-wider mb-3">Viabilizze Blog</p>
           <h1 className="text-3xl md:text-5xl font-bold text-balance max-w-4xl mb-5">Conhecimento técnico para o mercado de alimentos e bebidas</h1>
-          <p className="text-lg leading-relaxed text-secondary-foreground/80 max-w-3xl">Guias práticos para planejar, regularizar, produzir e expandir sua indústria. Explore informações sobre ANVISA, MAPA, importação, qualidade e desenvolvimento de negócios.</p>
+          <p className="text-lg leading-relaxed text-secondary-foreground/80 max-w-3xl">Guias práticos para planejar, regularizar, produzir e expandir sua indústria. Explore informações sobre ANVISA, MAPA, importação, licenciamentos, qualidade e desenvolvimento de negócios.</p>
         </div>
       </section>
       <div className="container mx-auto px-4 lg:px-8 py-12 lg:py-16">
+        <p className="mb-4 text-sm font-medium text-muted-foreground">{articles.length} artigos técnicos</p>
         <nav aria-label="Categorias do blog" className="flex flex-wrap gap-2 pb-8 border-b border-border">
           {blogCategories.map((category, i) => <a key={category} href={"#" + categoryIds[i]} className="rounded-full border border-border bg-background px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary">{category}</a>)}
         </nav>

@@ -5,8 +5,8 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.assessoriaviabilizze.com.br'),
   title: 'Viabilizze | Assessoria Industrial',
-  description: 'Assessoria especializada em indústria de bebidas. Mais de 10 anos de experiência em gestão de produção, assessoria regulatória, rotulagem e desenvolvimento de produtos.',
-  keywords: 'assessoria industrial, engenharia de bebidas, terceirização, gestão de produção, assessoria regulatória, rotulagem, sistema de qualidade, treinamentos',
+  description: 'Assessoria industrial e regulatória para alimentos e bebidas, com serviços de legalização, importação, desenvolvimento de produtos, produção e adequação técnica.',
+  keywords: 'assessoria industrial, assessoria regulatória, ANVISA, MAPA, legalização industrial, importação, engenharia de bebidas, desenvolvimento de produtos, gestão de produção, rotulagem, sistema de qualidade',
   generator: 'v0.app',
   icons: {
     icon: [
