@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/home-photo"
 import { Check, ArrowUpRight, Gem } from "lucide-react"
 
 const whatsappBase = "https://wa.me/5518997086083?text="
@@ -285,6 +286,7 @@ export function ViabilizzeDigitalContent() {
               Falar com um especialista
             </a>
           </div>
+          <PagePhoto name="planejamento" />
         </div>
       </section>
 

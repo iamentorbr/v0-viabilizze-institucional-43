@@ -1,3 +1,4 @@
+import { PagePhoto, articlePhoto } from "@/components/home-photo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -85,7 +86,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
       </nav>
       <article>
         <header className="bg-secondary py-12 lg:py-16 text-secondary-foreground">
-          <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
+          <div className="container mx-auto px-4 lg:px-8 max-w-6xl grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] items-center gap-7 lg:gap-12">
+            <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-4">{article.category}</p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-balance mb-5">{article.title}</h1>
             <p className="text-lg leading-relaxed text-secondary-foreground/80 max-w-3xl mb-6">{article.description}</p>
@@ -94,6 +96,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
               <time dateTime={blogDate}>18 de dezembro de 2026</time>
               <span className="flex items-center gap-1"><Clock3 className="size-4" aria-hidden="true" />{readingTime(article)} min de leitura</span>
             </div>
+            </div>
+            <PagePhoto name={articlePhoto(article.slug)} className="mt-0 lg:h-48" />
           </div>
         </header>
         <div className="container mx-auto max-w-6xl px-4 lg:px-8 py-10 lg:py-16 grid lg:grid-cols-[minmax(0,1fr)_280px] gap-12">
@@ -150,7 +154,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
             <h2 className="text-2xl md:text-3xl font-bold">Continue sua leitura</h2>
             <Link href="/blog" className="font-semibold text-primary inline-flex items-center gap-2">Todos os artigos <ArrowRight className="size-4" /></Link>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{related.map(item => <BlogCard key={item.slug} article={item} />)}</div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{related.map(item => <BlogCard key={item.slug} article={item} homePhoto />)}</div>
         </div>
       </section>
       <Footer />

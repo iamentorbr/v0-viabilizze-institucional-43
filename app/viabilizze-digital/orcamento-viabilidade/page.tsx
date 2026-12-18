@@ -1,5 +1,7 @@
 "use client"
 
+import { PagePhoto } from "@/components/home-photo"
+
 import { useState } from "react"
 import Link from "next/link"
 import { Header } from "@/components/header"
@@ -251,6 +253,7 @@ export default function OrcamentoViabilidadePage() {
                   <p className="text-xs text-secondary-foreground/50 mt-4">
                     Leva menos de 3 minutos · Gratuito para começar
                   </p>
+          <PagePhoto name="planejamento" />
                 </div>
               </div>
             </section>

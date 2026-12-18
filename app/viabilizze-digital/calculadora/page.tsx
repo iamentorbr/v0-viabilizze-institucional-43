@@ -1,4 +1,6 @@
 'use client'
+
+import { PagePhoto } from "@/components/home-photo"
 import { useState } from 'react'
 import Link from 'next/link'
 import {
@@ -72,6 +74,7 @@ export default function PaginaCalculadora() {
             necessária para sua formulação — com validação automática da
             legislação MAPA (IN 49/2018) para Refresco, Suco Integral e Néctar.
           </p>
+          <PagePhoto name="laboratorio" />
         </div>
       </section>
 

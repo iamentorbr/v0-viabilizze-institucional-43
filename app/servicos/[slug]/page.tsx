@@ -1,3 +1,4 @@
+import { PagePhoto, servicePhoto } from "@/components/home-photo"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -78,8 +79,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* Hero Section */}
       <section className="py-16 lg:py-24 bg-secondary">
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="w-20 h-20 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-6">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.45fr)] gap-7 lg:gap-12 items-center">
+          <div className="text-center lg:text-left">
+            <div className="w-20 h-20 rounded-2xl bg-primary flex items-center justify-center mx-auto lg:mx-0 mb-6">
               <ServiceIcon className="w-10 h-10 text-primary-foreground" />
             </div>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-secondary-foreground mb-6 text-balance">
@@ -93,6 +95,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <a href={contactHref} target="_blank" rel="noopener noreferrer">Solicitar avaliação técnica <ArrowRight className="size-4" /></a>
               </Button>
             )}
+          </div>
+          <PagePhoto name={servicePhoto(slug)} className="mt-0 lg:h-56" />
           </div>
         </div>
       </section>
