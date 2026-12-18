@@ -6,6 +6,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { RegulatoryAreas } from "@/components/regulatory-areas"
+import { RelatedBlogArticles } from "@/components/blog-section"
 import { regulatoryAreas, regulatoryBase, regulatoryWhatsApp } from "@/lib/regulatory-data"
 
 type Params = Promise<{ slug: string; area: string }>
@@ -119,6 +120,7 @@ export default async function RegulatoryAreaPage({ params }: { params: Params })
           <Button asChild size="lg"><a href={regulatoryWhatsApp(data.label)} target="_blank" rel="noopener noreferrer">Solicitar avaliação regulatória <ArrowRight className="size-4" /></a></Button>
         </div>
       </section>
+      <RelatedBlogArticles serviceHref={regulatoryBase + "/" + data.slug} />
       <RegulatoryAreas exclude={data.slug} />
       <Footer />
     </main>

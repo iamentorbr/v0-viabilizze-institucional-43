@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { RegulatoryAreas } from "@/components/regulatory-areas"
+import { RelatedBlogArticles } from "@/components/blog-section"
 import { ArrowLeft, CheckCircle, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { services, getServiceBySlug } from "@/lib/services-data"
@@ -148,6 +149,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      <RelatedBlogArticles serviceHref={"/servicos/" + slug} />
 
       {/* CTA */}
       <section className="py-16 lg:py-20 bg-secondary">
