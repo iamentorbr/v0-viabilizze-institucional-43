@@ -20,7 +20,7 @@ export const qualityArticles: BlogArticle[] = [
       { question: "A consultoria substitui uma defesa jurídica?", answer: "Não. Pode apoiar a análise técnica e os planos de adequação; questões jurídicas e prazos processuais requerem o profissional habilitado." },
     ],
     sources: [s.mapaFiscalizacao, s.anvisaControle, s.anvisaFiscalizacao, s.anvisaRecolhimento],
-    services: [l.avaliacao, l.qualidade, l.treinamento],
+    services: [l.fiscalizacoes, l.avaliacao, l.qualidade, l.treinamento],
     related: ["programas-de-autocontrole-boas-praticas-industria", "como-legalizar-fabrica-de-bebidas-no-mapa", "rotulagem-de-alimentos-e-bebidas"],
   },
   {
@@ -42,7 +42,7 @@ export const qualityArticles: BlogArticle[] = [
       { question: "Como avaliar se os controles funcionam?", answer: "Verifique evidências, resultados, tendências, desvios e eficácia das ações corretivas, usando critérios adequados ao processo." },
     ],
     sources: [s.mapaAutocontrole, s.anvisaControle, s.anvisaFiscalizacao, s.anvisaRecolhimento],
-    services: [l.qualidade, l.treinamento, l.producao],
+    services: [l.qualidade, l.fiscalizacoes, l.avaliacao, l.treinamento, l.producao],
     related: ["fiscalizacao-mapa-anvisa-industria-alimentos-bebidas", "desenvolvimento-de-produtos-bebidas", "co-packer-terceirizacao-de-bebidas"],
   },
   {

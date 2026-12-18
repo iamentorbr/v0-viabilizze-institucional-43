@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Header } from "@/components/header"
@@ -7,6 +8,7 @@ import { RelatedBlogArticles } from "@/components/blog-section"
 import { ArrowLeft, CheckCircle, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { services, getServiceBySlug } from "@/lib/services-data"
+import { siteUrl } from "@/lib/blog"
 
 export function generateStaticParams() {
   return services.map((service) => ({
@@ -14,7 +16,7 @@ export function generateStaticParams() {
   }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   
@@ -22,9 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: "Serviço não encontrado" }
   }
   
+  const title = (service.seoTitle ?? service.title) + " | Viabilizze"
+  const url = siteUrl + "/servicos/" + service.slug
   return {
-    title: `${service.title} | Viabilizze Assessoria Industrial`,
+    title,
     description: service.description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", title, description: service.description, url, siteName: "Viabilizze", locale: "pt_BR" },
   }
 }
 
@@ -37,6 +43,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   }
 
   const ServiceIcon = service.icon
+  const contactHref = "https://wa.me/5518997086083?text=" + encodeURIComponent("Olá! Gostaria de solicitar um orçamento para o serviço de " + service.title + ".")
+  const url = siteUrl + "/servicos/" + slug
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Service", "@id": url + "#service", name: service.title, description: service.description, url,
+        provider: { "@type": "Organization", name: "Viabilizze", url: siteUrl } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "Serviços", item: siteUrl + "/#servicos" },
+        { "@type": "ListItem", position: 3, name: service.title, item: url },
+      ] },
+    ],
+  }
   
   // Find next and previous services for navigation
   const currentIndex = services.findIndex(s => s.slug === slug)
@@ -45,6 +65,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="min-h-screen bg-background">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <Header sticky />
       <div className="border-b border-border">
         <div className="container mx-auto px-4 lg:px-8 py-4">
@@ -67,11 +88,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="text-lg md:text-xl text-secondary-foreground/80 leading-relaxed">
               {service.fullDescription}
             </p>
+            {service.audience && (
+              <Button asChild size="lg" className="mt-7 gap-2">
+                <a href={contactHref} target="_blank" rel="noopener noreferrer">Solicitar avaliação técnica <ArrowRight className="size-4" /></a>
+              </Button>
+            )}
           </div>
         </div>
       </section>
 
       {slug === "assessoria-regulatoria" && <RegulatoryAreas />}
+
+      {service.audience && (
+        <section className="py-10 bg-muted border-b border-border">
+          <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
+            <h2 className="font-bold text-2xl mb-3">Para quem é este serviço?</h2>
+            <p className="text-muted-foreground leading-relaxed">{service.audience}</p>
+          </div>
+        </section>
+      )}
 
       {/* Features */}
       <section className="py-16 lg:py-20">
@@ -150,6 +185,36 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {service.faq && (
+        <section className="py-12 lg:py-16 bg-muted">
+          <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">Perguntas frequentes</h2>
+            <div className="divide-y divide-border rounded-xl border border-border bg-card">
+              {service.faq.map(item => (
+                <details key={item.question} className="px-5 py-4">
+                  <summary className="cursor-pointer font-semibold">{item.question}</summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+            {service.references && <div className="mt-6 text-sm">
+              <h3 className="font-semibold mb-2">Referências oficiais</h3>
+              <ul className="space-y-2">{service.references.map(ref => <li key={ref.href}><a className="text-primary hover:underline" href={ref.href} target="_blank" rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
+            </div>}
+          </div>
+        </section>
+      )}
+      {service.related && (
+        <section className="py-12 lg:py-16">
+          <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
+            <h2 className="text-2xl font-bold mb-5">Serviços complementares</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {service.related.map(item => <Link key={item.href} href={item.href} className="flex items-center justify-between gap-3 border border-border rounded-lg p-4 hover:border-primary hover:text-primary font-semibold">{item.label}<ArrowRight className="size-4 shrink-0" /></Link>)}
+            </div>
+          </div>
+        </section>
+      )}
+
       <RelatedBlogArticles serviceHref={"/servicos/" + slug} />
 
       {/* CTA */}
@@ -164,7 +229,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </p>
             <Button asChild size="lg" className="gap-2">
               <a 
-                href={`https://wa.me/5518997086083?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20servi%C3%A7o%20de%20${encodeURIComponent(service.title)}.`}
+                href={contactHref}
                 target="_blank" 
                 rel="noopener noreferrer"
               >
@@ -183,7 +248,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {prevService ? (
               <Link href={`/servicos/${prevService.slug}`} className="group flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <ArrowLeft className="w-4 h-4" />
-                <span className="hidden sm:inline">{prevService.title}</span>
+                <span className="hidden sm:inline">{prevService.menuTitle ?? prevService.title}</span>
                 <span className="sm:hidden">Anterior</span>
               </Link>
             ) : (
@@ -196,7 +261,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             
             {nextService ? (
               <Link href={`/servicos/${nextService.slug}`} className="group flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                <span className="hidden sm:inline">{nextService.title}</span>
+                <span className="hidden sm:inline">{nextService.menuTitle ?? nextService.title}</span>
                 <span className="sm:hidden">Próximo</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>

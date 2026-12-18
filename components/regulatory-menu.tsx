@@ -56,7 +56,7 @@ export function DesktopServicesMenu() {
           </DropdownMenuSub>
         ) : (
           <DropdownMenuItem key={service.slug} asChild className="cursor-pointer py-2.5 whitespace-normal">
-            <Link href={"/servicos/" + service.slug}>{service.slug === "co-packer" ? "Co-Packer" : service.title}</Link>
+            <Link href={"/servicos/" + service.slug}>{service.slug === "co-packer" ? "Co-Packer" : (service.menuTitle ?? service.title)}</Link>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
@@ -91,7 +91,7 @@ export function MobileServicesMenu({ onNavigate }: { onNavigate: () => void }) {
             </div>
           </details>
         ) : (
-          <Link key={service.slug} href={"/servicos/" + service.slug} className={linkClass} onClick={onNavigate}>{service.slug === "co-packer" ? "Co-Packer" : service.title}</Link>
+          <Link key={service.slug} href={"/servicos/" + service.slug} className={linkClass} onClick={onNavigate}>{service.slug === "co-packer" ? "Co-Packer" : (service.menuTitle ?? service.title)}</Link>
         ))}
       </div>
     </details>
