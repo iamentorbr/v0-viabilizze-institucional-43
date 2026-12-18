@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.assessoriaviabilizze.com.br'),
   title: 'Viabilizze | Assessoria Industrial',
   description: 'Assessoria especializada em indústria de bebidas. Mais de 10 anos de experiência em gestão de produção, assessoria regulatória, rotulagem e desenvolvimento de produtos.',
   keywords: 'assessoria industrial, engenharia de bebidas, terceirização, gestão de produção, assessoria regulatória, rotulagem, sistema de qualidade, treinamentos',
@@ -40,3 +41,4 @@ export default function RootLayout({
     </html>
   )
 }
+

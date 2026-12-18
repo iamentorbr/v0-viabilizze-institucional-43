@@ -1,0 +1,70 @@
+import { type BlogArticle, sources as s, serviceLinks as l } from "./types"
+
+export const qualityArticles: BlogArticle[] = [
+  {
+    slug: "fiscalizacao-mapa-anvisa-industria-alimentos-bebidas",
+    title: "Fiscalização do MAPA e da ANVISA: como preparar sua indústria de alimentos e bebidas",
+    description: "Checklist prático de preparação para fiscalizações sanitárias e agropecuárias: documentação, boas práticas, rastreabilidade e gestão de não conformidades.",
+    category: "Fiscalização e qualidade",
+    keyword: "fiscalização MAPA ANVISA indústria alimentos bebidas",
+    intro: "Uma indústria preparada para fiscalizações é aquela que conhece as exigências de sua atividade e demonstra, no cotidiano, como controla os riscos de seus produtos. A documentação é parte dessa preparação, mas o que ocorre nas instalações, no processo e nos registros precisa corresponder às práticas declaradas. A rotina preventiva reduz improvisos quando uma visita oficial acontece.",
+    sections: [
+      { heading: "O que pode ser verificado durante uma fiscalização?", paragraphs: ["O alcance da fiscalização depende da autoridade competente, da atividade, da categoria do produto e do motivo da inspeção. O MAPA informa que suas verificações de estabelecimentos de bebidas podem abranger condições de funcionamento, produtos, rotulagem e atendimento aos padrões legais. No âmbito sanitário, o controle considera também as práticas necessárias à segurança dos alimentos ao longo da produção e distribuição.", "Por isso, a preparação deve ser baseada na matriz de requisitos específicos da unidade industrial, e não em um checklist genérico utilizado por outra empresa."] },
+      { heading: "Checklist de preparação: documentos e operação", paragraphs: ["Faça uma auditoria interna por área. Observe a prática no chão de fábrica, solicite evidências e compare os registros com documentos controlados. Use uma amostra recente de lotes para verificar a rastreabilidade."], points: ["Licenças, registros e certificados aplicáveis atualizados e acessíveis.", "Fichas técnicas, fórmulas, especificações e rotulagem compatíveis.", "Registros de recebimento, lote, produção, armazenamento e expedição.", "Controles de higienização, água, pragas, manutenção e calibração pertinentes.", "Treinamentos, responsáveis definidos e procedimentos de tratamento de desvios."] },
+      { heading: "Como agir diante de um apontamento?", paragraphs: ["Leia e preserve os documentos entregues pela autoridade, identifique o requisito apontado e registre os fatos e as evidências disponíveis. A equipe deve avaliar o risco à segurança do produto e, quando necessário, controlar imediatamente o processo ou o lote envolvido, seguindo as obrigações de recolhimento e comunicação aplicáveis.", "Organize um plano de ação com causa, medidas corretivas, prevenção de recorrência, responsável, prazo e evidência de conclusão. Quando houver notificação, auto de infração ou procedimento administrativo, verifique o prazo indicado e envolva os profissionais técnicos e jurídicos competentes. Não altere nem produza retroativamente registros para simular conformidade."] },
+      { heading: "Transforme a preparação em rotina de gestão", paragraphs: ["A auditoria interna periódica deve produzir uma lista de prioridades: riscos críticos, pendências documentais e melhorias. Acompanhe indicadores simples, como ações vencidas, taxa de desvios recorrentes e tempo para localizar um lote. Acompanhar o resultado das correções é mais importante do que apenas registrar que uma tarefa foi executada.", "A Viabilizze atua com avaliação técnica industrial, sistemas de qualidade e treinamentos para apoiar a implantação e a verificação das rotinas. O propósito é fortalecer a preparação da empresa e a consistência do processo, sem garantir o resultado de qualquer inspeção."] },
+    ],
+    faq: [
+      { question: "Quais documentos o fiscal pode solicitar?", answer: "Depende do órgão e do escopo. Registros da atividade, documentos técnicos, procedimentos e evidências de execução podem ser relevantes. Consulte os requisitos da categoria." },
+      { question: "Ter um manual de boas práticas é suficiente?", answer: "Não. O manual deve corresponder às práticas executadas e ser apoiado por controles, registros, treinamento e ações corretivas." },
+      { question: "A consultoria substitui uma defesa jurídica?", answer: "Não. Pode apoiar a análise técnica e os planos de adequação; questões jurídicas e prazos processuais requerem o profissional habilitado." },
+    ],
+    sources: [s.mapaFiscalizacao, s.anvisaControle, s.anvisaFiscalizacao, s.anvisaRecolhimento],
+    services: [l.avaliacao, l.qualidade, l.treinamento],
+    related: ["programas-de-autocontrole-boas-praticas-industria", "como-legalizar-fabrica-de-bebidas-no-mapa", "rotulagem-de-alimentos-e-bebidas"],
+  },
+  {
+    slug: "programas-de-autocontrole-boas-praticas-industria",
+    title: "Programas de autocontrole e boas práticas: como estruturar a qualidade na indústria",
+    description: "Entenda como integrar programas de autocontrole, boas práticas de fabricação, registros, rastreabilidade e verificação de processos na indústria de alimentos e bebidas.",
+    category: "Fiscalização e qualidade",
+    keyword: "programas de autocontrole indústria de bebidas",
+    intro: "Programas de autocontrole e boas práticas ajudam a transformar requisitos de segurança e qualidade em atividades verificáveis na operação. A Lei 14.515/2022 estabelece o marco dos programas de autocontrole para agentes privados regulados pela defesa agropecuária, com condições e exceções previstas na legislação. Cada setor deve considerar também a regulamentação específica e suas exigências sanitárias.",
+    sections: [
+      { heading: "Qual é a diferença entre procedimento e autocontrole?", paragraphs: ["Um procedimento descreve como executar uma atividade. Um sistema de autocontrole reúne procedimentos, critérios, registros, responsáveis e mecanismos de verificação para evidenciar o resultado. A Lei 14.515 prevê registros auditáveis da cadeia produtiva, recolhimento quando cabível e procedimentos de autocorreção, conforme os requisitos aplicáveis.", "Na prática, escrever uma rotina de higienização é uma etapa. Definir quem executa, como monitorar o cumprimento, o que fazer diante de um desvio e como verificar a eficácia transforma essa rotina em um controle de gestão."] },
+      { heading: "Mapeie os riscos antes de criar formulários", paragraphs: ["Comece pelo fluxo real de produção, da aquisição de matérias-primas à entrega do produto. Para cada etapa, avalie perigos, falhas de qualidade e requisitos legais aplicáveis. Selecione controles proporcionais ao processo e defina critérios técnicos com profissionais habilitados. A análise de perigos, incluindo APPCC quando pertinente, deve refletir o produto e a operação."], points: ["Recebimento e aprovação de fornecedores.", "Água, limpeza, higiene e manejo de resíduos.", "Parâmetros críticos de processo e equipamentos.", "Identificação de lotes, armazenamento e expedição.", "Tratamento de não conformidades, reclamações e recolhimento."] },
+      { heading: "Registre, verifique e melhore", paragraphs: ["Um registro deve permitir saber quando e onde a atividade aconteceu, qual lote ou equipamento estava envolvido, quem executou a medição e o que ocorreu em caso de resultado fora do critério. Evite formulários tão complexos que a equipe não consiga preenchê-los na rotina.", "Estabeleça uma frequência de verificação, revise tendências e utilize auditorias internas para avaliar o sistema. Para cada problema, separe a correção imediata da causa estrutural e verifique se a ação impediu recorrência. Um controle que produz registros mas não produz decisões precisa ser revisado."] },
+      { heading: "Oportunidade de integrar conformidade e eficiência", paragraphs: ["Os mesmos registros podem apoiar a análise de desperdício, estabilidade do processo, falhas repetidas e perdas de produção. Por exemplo, séries de desvios em uma etapa podem indicar necessidade de treinamento, manutenção ou revisão do método de operação. Isso permite usar o sistema da qualidade como ferramenta de gestão.", "A Viabilizze oferece assessoria para estruturar sistemas de qualidade, avaliar processos industriais e capacitar equipes. A implementação considera a legislação aplicável, as características da planta e a maturidade da organização."] },
+    ],
+    faq: [
+      { question: "Os programas de autocontrole são iguais para todas as fábricas?", answer: "Não. Requisitos mínimos e condições de aplicação variam conforme a legislação e o setor. O desenho do programa deve refletir a realidade de cada estabelecimento." },
+      { question: "Boas práticas e APPCC são a mesma coisa?", answer: "Não. Boas práticas sustentam a operação higiênico-sanitária; a análise de perigos e APPCC, quando aplicáveis, estruturam controles de perigos específicos do processo." },
+      { question: "Como avaliar se os controles funcionam?", answer: "Verifique evidências, resultados, tendências, desvios e eficácia das ações corretivas, usando critérios adequados ao processo." },
+    ],
+    sources: [s.mapaAutocontrole, s.anvisaControle, s.anvisaFiscalizacao, s.anvisaRecolhimento],
+    services: [l.qualidade, l.treinamento, l.producao],
+    related: ["fiscalizacao-mapa-anvisa-industria-alimentos-bebidas", "desenvolvimento-de-produtos-bebidas", "co-packer-terceirizacao-de-bebidas"],
+  },
+  {
+    slug: "rotulagem-de-alimentos-e-bebidas",
+    title: "Rotulagem de alimentos e bebidas: o que revisar antes de imprimir a embalagem",
+    description: "Checklist de revisão de rótulos, tabela nutricional, denominação e alegações para alimentos e bebidas, considerando as regras da ANVISA e do MAPA.",
+    category: "Fiscalização e qualidade",
+    keyword: "rotulagem de alimentos e bebidas",
+    intro: "O rótulo de um alimento ou bebida conecta a formulação, a legislação e a comunicação com o consumidor. Uma embalagem pode estar visualmente impecável e ainda apresentar informações inconsistentes. A revisão técnica deve acontecer antes de aprovar a arte final e comprar grandes volumes de embalagens.",
+    sections: [
+      { heading: "Comece pela denominação e pela ficha técnica", paragraphs: ["A denominação de venda deve corresponder ao enquadramento legal do produto, independentemente do nome de marca. Compare a composição real, o processo, a finalidade e a apresentação com os requisitos da categoria. Para bebidas sob competência do MAPA, consulte os padrões e referências normativas pertinentes.", "A ficha técnica consolidada deve servir como referência para a agência, a fábrica e a equipe comercial. Sem uma versão controlada, a embalagem pode ser criada a partir de uma fórmula que já não está em produção."] },
+      { heading: "O que considerar na informação nutricional?", paragraphs: ["A RDC 429/2020 e a IN 75/2020 tratam da rotulagem nutricional de alimentos embalados, incluindo aspectos de tabela nutricional, alegações nutricionais e rotulagem frontal, dentro de seus campos de aplicação. Há critérios, exceções e modelos específicos a verificar. A rotulagem frontal sinaliza níveis elevados de determinados nutrientes quando as condições legais são atendidas.", "A definição da tabela deve se apoiar em dados confiáveis e método adequado ao produto. Avalie a incidência das regras, as informações por porção e unidade de referência, os critérios de apresentação e a necessidade de revisão quando a formulação mudar."] },
+      { heading: "Checklist regulatório antes de enviar para a gráfica", paragraphs: ["Confira os campos exigidos para a categoria. O checklist é uma ferramenta de revisão, não uma lista universal de requisitos."], points: ["Denominação de venda, conteúdo líquido e identificação da origem ou empresa responsável.", "Ingredientes, advertências e declarações aplicáveis, inclusive alergênicos e glúten quando pertinentes.", "Lote, validade e condições de conservação, conforme a legislação.", "Informações nutricionais e identificação frontal quando exigidas.", "Alegações, imagens, instruções e informações que possam induzir a erro.", "Legibilidade, idioma, contraste e versão final aprovada."] },
+      { heading: "Controle mudanças e evite perda de embalagens", paragraphs: ["Crie um fluxo de aprovação entre desenvolvimento, regulatório, comercial, qualidade e fornecedor da embalagem. Quando uma alteração de ingrediente ou fornecedor modificar características relevantes, avalie o impacto na tabela, nas advertências, nas alegações e na regularização do produto. Preserve o histórico da arte final e defina o destino do estoque anterior de acordo com as normas aplicáveis.", "A Viabilizze apoia a elaboração e revisão técnica de rótulos, a organização das informações nutricionais e o alinhamento entre a documentação do produto e a embalagem. O melhor momento para revisar é antes de fechar a impressão."] },
+    ],
+    faq: [
+      { question: "Toda bebida precisa da mesma tabela nutricional?", answer: "Não. O campo de aplicação, a categoria, as exceções e os requisitos específicos precisam ser avaliados." },
+      { question: "Posso usar termos funcionais ou de saúde no rótulo?", answer: "Alegações devem ser verificadas conforme as regras e condições aplicáveis. A comunicação não deve atribuir benefícios que não tenham suporte ou autorização pertinente." },
+      { question: "Uma mudança de fornecedor exige novo rótulo?", answer: "Nem sempre, mas pode mudar características, ingredientes, alergênicos ou informações nutricionais. A equipe deve fazer análise de impacto antes da alteração." },
+    ],
+    sources: [s.anvisaRotulagem, s.mapaPadroes, s.anvisaRegularizacao, s.anvisaNovos],
+    services: [l.rotulagem, l.anvisa, l.mapa],
+    related: ["registro-de-bebidas-no-mapa-sipeagro", "desenvolvimento-de-produtos-bebidas", "como-regularizar-alimentos-na-anvisa"],
+  },
+]
