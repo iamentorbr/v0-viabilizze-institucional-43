@@ -7,6 +7,8 @@ import globeStyles from "./hero-globe.module.css"
 export function Hero() {
   return (
     <section id="home" className="relative min-h-[90svh] flex items-center bg-secondary overflow-hidden">
+      {/* Subtle desktop-only industrial photo; the existing symbol and globe remain in front. */}
+      <div aria-hidden="true" data-home-hero-photo className="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[62%] bg-[url('/home-photos/industria.webp')] bg-cover bg-center opacity-[.13] [mask-image:linear-gradient(to_right,transparent,black_42%,black_80%,transparent)]" />
       {/* Background Pattern */}
       <div className="pointer-events-none absolute inset-0 opacity-5">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-3xl" />

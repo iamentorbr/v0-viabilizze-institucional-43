@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { HomePhoto, servicePhoto } from "@/components/home-photo"
 import { ArrowRight, ChartNoAxesCombined, Building2, FileCheck2, Lightbulb, Tag, Factory, ShieldCheck, TrendingUp } from "lucide-react"
 
 const stages = [
@@ -32,9 +33,10 @@ export function IntegratedProjects() {
           {stages.map((stage, i) => (
             <li key={stage.title} className="min-w-0">
               <Link href={stage.href} className="group flex flex-col h-full rounded-xl border border-border bg-card p-5 sm:p-6 hover:border-primary transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
-                <div className="flex items-center justify-between mb-5">
-                  <span className="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><stage.icon className="size-6" aria-hidden="true" /></span>
-                  <span className="text-sm font-bold text-muted-foreground tabular-nums">Etapa {i + 1}</span>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><stage.icon className="size-6" aria-hidden="true" /></span>
+                  <span className="text-sm font-bold text-muted-foreground tabular-nums mr-auto">Etapa {i + 1}</span>
+                  <HomePhoto name={servicePhoto(stage.href.split("/").pop()!)} className="w-20 h-12 shrink-0 xl:w-16 2xl:w-20" />
                 </div>
                 <h3 className="text-lg font-bold leading-snug mb-2 group-hover:text-primary">{stage.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground mb-4">{stage.description}</p>

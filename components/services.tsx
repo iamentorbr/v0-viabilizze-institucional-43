@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { services } from "@/lib/services-data"
+import { HomePhoto, servicePhoto } from "@/components/home-photo"
 
 export function Services() {
   const [activeService, setActiveService] = useState(0)
@@ -33,7 +34,7 @@ export function Services() {
             href={`/servicos/${featuredService.slug}`}
             className="group mb-10 block overflow-hidden rounded-2xl border border-primary/30 bg-primary/[0.06] shadow-lg shadow-primary/10 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/15"
           >
-            <div className="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div className="flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between md:p-8">
               <div className="flex items-start gap-4">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/20">
                   <featuredService.icon className="h-7 w-7" />
@@ -55,6 +56,7 @@ export function Services() {
                   </p>
                 </div>
               </div>
+              <HomePhoto name="regulatorio" className="h-28 w-full lg:w-36 xl:w-56 shrink-0" />
               <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary transition-all group-hover:gap-3">
                 Conheça a solução
                 <ArrowRight className="h-5 w-5" />
@@ -70,7 +72,7 @@ export function Services() {
             href={`/servicos/${coPackerService.slug}`}
             className="group mb-10 block overflow-hidden rounded-2xl bg-secondary shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
-            <div className="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div className="flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between md:p-8">
               <div className="flex items-start gap-4">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/20">
                   <coPackerService.icon className="h-7 w-7" />
@@ -89,6 +91,7 @@ export function Services() {
                     Representamos os melhores co-packers nacionais e conectamos a sua empresa ao parceiro certo, com gestão da produção de ponta a ponta.</p>
                 </div>
               </div>
+              <HomePhoto name="industria" className="h-28 w-full lg:w-36 xl:w-56 shrink-0" />
               <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary transition-all group-hover:gap-3">
                 Conheça o serviço
                 <ArrowRight className="h-5 w-5" />
@@ -114,14 +117,17 @@ export function Services() {
               )}
               onMouseEnter={() => setActiveService(index)}
             >
-              {/* Icon */}
+              {/* Icon and illustrative photo */}
+              <div className="flex items-center justify-between gap-4 mb-4">
               <div className={cn(
-                "w-12 h-12 rounded-lg flex items-center justify-center mb-4 transition-colors",
+                "w-12 h-12 shrink-0 rounded-lg flex items-center justify-center transition-colors",
                 activeService === index 
                   ? "bg-primary text-primary-foreground" 
                   : "bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
               )}>
                 <service.icon className="w-6 h-6" />
+              </div>
+              <HomePhoto name={servicePhoto(service.slug)} className="w-28 h-16 shrink-0" />
               </div>
 
               {/* Content */}

@@ -3,6 +3,7 @@
 import { Mail, Phone, MapPin, Youtube } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { HomePhoto } from "@/components/home-photo"
 
 export function Contact() {
   return (
@@ -107,6 +108,7 @@ export function Contact() {
 
             {/* CTA Card */}
             <div className="flex flex-col justify-between">
+              <HomePhoto name="contato" className="w-full h-32 mb-6" />
               <div className="p-6 bg-secondary rounded-lg border border-border mb-6">
                 <h4 className="font-semibold text-secondary-foreground mb-2">
                   Precisa de uma resposta rápida?
