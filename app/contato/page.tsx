@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { Header } from "@/components/header"
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -12,32 +13,7 @@ export const metadata: Metadata = {
 export default function ContatoPage() {
   return (
     <main className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/icone-transparente-kmBsGL4v9zcX6PmVsbtYap3tOnHeve.png"
-                alt="Viabilizze"
-                width={32}
-                height={32}
-                className="w-8 h-8"
-              />
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/viabilize-logo-transprnt-METaVIlgFhCWg9emMHHqpIrXOMBJYK.png"
-                alt="Viabilizze"
-                width={120}
-                height={24}
-                className="h-5 w-auto"
-              />
-            </Link>
-            <Button asChild variant="outline">
-              <Link href="/">Voltar ao Site</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero */}
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-20 bg-secondary">
@@ -242,3 +218,4 @@ export default function ContatoPage() {
     </main>
   )
 }
+

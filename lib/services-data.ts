@@ -142,11 +142,11 @@ export const services: Service[] = [
     slug: "assessoria-regulatoria",
     icon: FileCheck,
     title: "Assessoria Regulatória",
-    description: "Orientação especializada para adequação às normas e legislações vigentes, garantindo que seus produtos estejam em conformidade.",
-    features: ["ANVISA e MAPA", "Licenciamento", "Atualização normativa"],
-    fullDescription: "A Assessoria Regulatória da Viabilizze mantém sua empresa atualizada e em conformidade com toda a legislação aplicável ao setor alimentício. Atuamos junto à ANVISA, MAPA e órgãos estaduais e municipais, garantindo que seus produtos, processos e instalações atendam a todos os requisitos legais.",
+    description: "Apoio especializado para a regularização de produtos, estabelecimentos e operações industriais, de acordo com os requisitos aplicáveis.",
+    features: ["ANVISA", "MAPA", "Regulatórios Diversos"],
+    fullDescription: "A Assessoria Regulatória da Viabilizze apoia indústrias de alimentos e bebidas no planejamento e acompanhamento de sua regularização. Atuamos em demandas relacionadas à ANVISA, MAPA e órgãos estaduais e municipais, conforme os requisitos aplicáveis aos produtos, processos e instalações.",
     benefits: [
-      "Conformidade legal garantida",
+      "Apoio à conformidade legal",
       "Redução de riscos de penalidades",
       "Agilidade em processos de legalização industrial",
       "Agilidade em processos de legalização de produtos",
@@ -278,3 +278,4 @@ export const services: Service[] = [
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find(service => service.slug === slug)
 }
+
