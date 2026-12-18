@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/home-photo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -47,7 +48,8 @@ export default async function RegulatoryAreaPage({ params }: { params: Params })
         </div>
       </nav>
       <section className="py-14 lg:py-20 bg-secondary text-secondary-foreground">
-        <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
+        <div className="container mx-auto px-4 lg:px-8 max-w-6xl grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.45fr)] items-center gap-7 lg:gap-12">
+          <div>
           <div className="w-14 h-14 bg-primary rounded-xl flex items-center justify-center mb-6">
             <FileCheck className="size-7 text-primary-foreground" aria-hidden="true" />
           </div>
@@ -57,6 +59,8 @@ export default async function RegulatoryAreaPage({ params }: { params: Params })
             <Button asChild size="lg"><a href={regulatoryWhatsApp(data.label)} target="_blank" rel="noopener noreferrer">Solicitar avaliação <ArrowRight className="size-4" /></a></Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent text-secondary-foreground border-secondary-foreground/40 hover:bg-secondary-foreground/10 hover:text-secondary-foreground"><a href="#especialidades">Ver serviços</a></Button>
           </div>
+          </div>
+          <PagePhoto name={area === "mapa" ? "industria" : area === "anvisa" ? "regulatorio" : "planejamento"} className="mt-0 lg:h-56" />
         </div>
       </section>
       <section id="especialidades" className="scroll-mt-28 py-14 lg:py-20">

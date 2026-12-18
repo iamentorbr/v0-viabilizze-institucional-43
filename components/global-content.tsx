@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/home-photo"
 import { Check, ArrowUpRight, Globe2 } from "lucide-react"
 
 const whatsappBase = "https://wa.me/5518997086083?text="
@@ -84,6 +85,7 @@ export function GlobalContent() {
             </a>
           </div>
           <p className="text-sm font-bold">Beverages · Dry foods · Development to filling</p>
+          <PagePhoto name="importacao" />
         </div>
       </section>
 

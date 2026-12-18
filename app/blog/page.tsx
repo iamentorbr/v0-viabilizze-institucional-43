@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/home-photo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
@@ -41,10 +42,13 @@ export default function BlogPage() {
         <Link href="/" className="hover:text-primary">Home</Link><ChevronRight className="size-4" aria-hidden="true" /><span aria-current="page" className="text-foreground font-semibold">Blog</span>
       </nav>
       <section className="bg-secondary text-secondary-foreground py-14 lg:py-20">
-        <div className="container mx-auto px-4 lg:px-8">
+        <div className="container mx-auto px-4 lg:px-8 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] items-center gap-7 lg:gap-12">
+          <div>
           <p className="text-primary text-sm uppercase font-semibold tracking-wider mb-3">Viabilizze Blog</p>
           <h1 className="text-3xl md:text-5xl font-bold text-balance max-w-4xl mb-5">Conhecimento técnico para o mercado de alimentos e bebidas</h1>
           <p className="text-lg leading-relaxed text-secondary-foreground/80 max-w-3xl">Guias práticos para planejar, regularizar, produzir e expandir sua indústria. Explore informações sobre ANVISA, MAPA, importação, licenciamentos, qualidade e desenvolvimento de negócios.</p>
+          </div>
+          <PagePhoto name="planejamento" className="mt-0 lg:h-48" />
         </div>
       </section>
       <div className="container mx-auto px-4 lg:px-8 py-12 lg:py-16">
@@ -56,7 +60,7 @@ export default function BlogPage() {
           <section key={category} id={categoryIds[i]} className="scroll-mt-28 pt-10 pb-4">
             <h2 className="text-2xl md:text-3xl font-bold mb-6">{category}</h2>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {articles.filter(article => article.category === category).map(article => <BlogCard key={article.slug} article={article} />)}
+              {articles.filter(article => article.category === category).map(article => <BlogCard key={article.slug} article={article} homePhoto />)}
             </div>
           </section>
         ))}

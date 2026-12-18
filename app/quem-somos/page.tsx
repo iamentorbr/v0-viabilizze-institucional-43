@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/home-photo"
 import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2, Award, Users, Target, ArrowRight, Briefcase, GraduationCap, Star } from "lucide-react"
@@ -73,6 +74,7 @@ export default function QuemSomosPage() {
             <p className="text-lg text-muted-foreground leading-relaxed">
               Conheça a história e os valores que guiam a Viabilizze Assessoria Industrial em sua missão de transformar a indústria de bebidas.
             </p>
+          <PagePhoto name="industria" />
           </div>
         </div>
       </section>

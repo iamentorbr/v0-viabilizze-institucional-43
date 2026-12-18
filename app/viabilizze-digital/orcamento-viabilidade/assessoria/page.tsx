@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/home-photo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Header } from "@/components/header"
@@ -56,6 +57,7 @@ export default function AssessoriaCompletaPage() {
                   Entre em contato
                 </a>
               </Button>
+          <PagePhoto name="contato" />
             </div>
           </div>
         </section>

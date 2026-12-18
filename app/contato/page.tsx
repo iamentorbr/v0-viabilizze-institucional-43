@@ -1,3 +1,4 @@
+import { PagePhoto } from "@/components/home-photo"
 import { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Mail, Phone, MapPin, ArrowRight, Youtube } from "lucide-react"
@@ -25,6 +26,7 @@ export default function ContatoPage() {
             <p className="text-lg text-secondary-foreground/80 leading-relaxed">
               Estamos prontos para ajudar sua indústria a alcançar novos patamares de qualidade e eficiência.
             </p>
+          <PagePhoto name="contato" />
           </div>
         </div>
       </section>
