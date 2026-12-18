@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
+import globeStyles from "./hero-globe.module.css"
 
 export function Hero() {
   return (
@@ -60,9 +61,17 @@ export function Hero() {
 
           {/* Image/Visual */}
           <div className="hidden lg:flex justify-center items-center">
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary/60 rounded-full blur-[80px] scale-110" />
-              <div className="absolute inset-0 bg-primary/40 rounded-full blur-[50px] scale-90" />
+            <div className="relative isolate">
+              <div className="pointer-events-none absolute inset-0 bg-primary/30 rounded-full blur-[80px] scale-110" />
+              <div className="pointer-events-none absolute inset-0 bg-primary/15 rounded-full blur-[50px] scale-90" />
+              <div className={globeStyles.globe} aria-hidden="true" data-hero-globe>
+                <div className={globeStyles.grid}>
+                  <div className={globeStyles.meridians} data-globe-motion>
+                    {Array.from({ length: 6 }, (_, i) => <span key={i} className={globeStyles.meridian} />)}
+                  </div>
+                  {Array.from({ length: 5 }, (_, i) => <span key={i} className={globeStyles.parallel} />)}
+                </div>
+              </div>
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/icone-transparente-kmBsGL4v9zcX6PmVsbtYap3tOnHeve.png"
                 alt="Viabilizze - Assessoria Industrial"
