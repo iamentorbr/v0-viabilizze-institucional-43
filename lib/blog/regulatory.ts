@@ -20,7 +20,7 @@ export const regulatoryArticles: BlogArticle[] = [
       { question: "Preciso ter uma fábrica própria?", answer: "Não necessariamente. A terceirização pode ser viável, desde que a operação e os produtos estejam regularmente enquadrados e as responsabilidades sejam claramente definidas." },
     ],
     sources: [s.mapaEstabelecimento, s.mapaProduto, s.mapaPadroes],
-    services: [l.mapa, l.industrial, l.viabilidade],
+    services: [l.legalizacao, l.mapa, l.industrial, l.viabilidade],
     related: ["registro-de-bebidas-no-mapa-sipeagro", "viabilidade-industria-de-bebidas", "co-packer-terceirizacao-de-bebidas"],
   },
   {
@@ -42,7 +42,7 @@ export const regulatoryArticles: BlogArticle[] = [
       { question: "Se eu mudar a fórmula, preciso revisar a regularização?", answer: "Sim, a alteração exige análise de impacto e, quando aplicável, atualização das informações perante a autoridade competente antes da oferta da versão alterada." },
     ],
     sources: [s.anvisaRegularizacao, s.anvisaNovos, s.anvisaControle],
-    services: [l.anvisa, l.rotulagem, l.desenvolvimento],
+    services: [l.anvisa, l.legalizacao, l.rotulagem, l.desenvolvimento],
     related: ["mapa-ou-anvisa-qual-orgao-regula-alimentos-e-bebidas", "importacao-de-alimentos-anvisa", "rotulagem-de-alimentos-e-bebidas"],
   },
   {

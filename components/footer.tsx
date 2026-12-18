@@ -10,6 +10,10 @@ const footerLinks = {
     { label: "Gestão de Produção", href: "/servicos/gestao-producao" },
     { label: "Assessoria Regulatória", href: "/servicos/assessoria-regulatoria" },
     ...regulatoryAreas.map(area => ({ label: area.label, href: regulatoryHref(area.slug) })),
+    { label: "Importação e Exportação", href: "/servicos/importacao-exportacao" },
+    { label: "Legalização de Empresas e Indústrias", href: "/servicos/legalizacao-empresas-industrias" },
+    { label: "Avaliação e Adequação Técnica", href: "/servicos/avaliacao-tecnica" },
+    { label: "Assessoria para Fiscalizações", href: "/servicos/assessoria-fiscalizacoes" },
     { label: "Rotulagem", href: "/servicos/rotulagem" },
   ],
   company: [

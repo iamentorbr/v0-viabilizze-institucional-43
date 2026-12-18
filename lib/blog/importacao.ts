@@ -20,7 +20,7 @@ export const importArticles: BlogArticle[] = [
       { question: "Quando devo contratar uma avaliação regulatória?", answer: "Preferencialmente antes de fechar a compra, confirmar a embalagem ou autorizar o embarque." },
     ],
     sources: [s.mapaImportacao, s.mapaPadroes, s.siscomex],
-    services: [l.mapa, l.rotulagem, l.viabilidade],
+    services: [l.importacao, l.mapa, l.rotulagem, l.viabilidade],
     related: ["importacao-de-alimentos-anvisa", "mapa-ou-anvisa-qual-orgao-regula-alimentos-e-bebidas", "rotulagem-de-alimentos-e-bebidas"],
   },
   {
@@ -42,7 +42,7 @@ export const importArticles: BlogArticle[] = [
       { question: "Posso usar o mesmo checklist para qualquer alimento?", answer: "O checklist é ponto de partida. A lista efetiva de documentos varia conforme o produto e a operação." },
     ],
     sources: [s.anvisaImportacao, s.anvisaRegularizacao, s.anvisaNovos, s.siscomex],
-    services: [l.anvisa, l.rotulagem, l.regulatory],
+    services: [l.importacao, l.anvisa, l.rotulagem, l.regulatory],
     related: ["como-importar-bebidas-para-o-brasil", "como-regularizar-alimentos-na-anvisa", "mapa-ou-anvisa-qual-orgao-regula-alimentos-e-bebidas"],
   },
 ]

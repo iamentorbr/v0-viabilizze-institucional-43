@@ -107,7 +107,7 @@ export function Services() {
               key={service.slug}
               href={`/servicos/${service.slug}`}
               className={cn(
-                "group relative p-6 rounded-lg border border-border bg-card transition-all duration-300",
+                "group relative flex flex-col p-6 rounded-lg border border-border bg-card transition-all duration-300",
                 activeService === index 
                   ? "border-primary shadow-lg shadow-primary/10" 
                   : "hover:border-primary/50 hover:shadow-md"
@@ -137,16 +137,17 @@ export function Services() {
 
               {/* Features */}
               <ul className="space-y-1.5 mb-4">
-                {service.features.map((feature) => (
+                {service.features.slice(0, 4).map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
                     <span className="w-1.5 h-1.5 bg-primary rounded-full" />
                     {feature}
                   </li>
                 ))}
+                {service.features.length > 4 && <li className="text-xs text-muted-foreground">+ {service.features.length - 4} especialidades</li>}
               </ul>
 
               {/* Link indicator */}
-              <div className="flex items-center gap-1 text-primary text-sm font-medium transition-all group-hover:gap-2">
+              <div className="mt-auto flex items-center gap-1 text-primary text-sm font-medium transition-all group-hover:gap-2">
                 Saiba mais
                 <ArrowRight className="w-4 h-4" />
               </div>

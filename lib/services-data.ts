@@ -1,5 +1,8 @@
 import { 
-  Factory, 
+  Factory,
+  Ship,
+  Building2,
+  ShieldAlert,
   FileCheck, 
   Tag, 
   Lightbulb, 
@@ -21,6 +24,12 @@ export interface Service {
   fullDescription: string
   benefits: string[]
   process: { step: string; description: string }[]
+  menuTitle?: string
+  seoTitle?: string
+  audience?: string
+  faq?: { question: string; answer: string }[]
+  related?: { label: string; href: string }[]
+  references?: { label: string; href: string }[]
 }
 
 export const services: Service[] = [
@@ -144,6 +153,7 @@ export const services: Service[] = [
     title: "Assessoria Regulatória",
     description: "Apoio especializado para a regularização de produtos, estabelecimentos e operações industriais, de acordo com os requisitos aplicáveis.",
     features: ["ANVISA", "MAPA", "Regulatórios Diversos"],
+    related: [{ label: "Legalização de Empresas e Indústrias", href: "/servicos/legalizacao-empresas-industrias" }, { label: "Importação e Exportação", href: "/servicos/importacao-exportacao" }, { label: "Assessoria para Fiscalizações", href: "/servicos/assessoria-fiscalizacoes" }],
     fullDescription: "A Assessoria Regulatória da Viabilizze apoia indústrias de alimentos e bebidas no planejamento e acompanhamento de sua regularização. Atuamos em demandas relacionadas à ANVISA, MAPA e órgãos estaduais e municipais, conforme os requisitos aplicáveis aos produtos, processos e instalações.",
     benefits: [
       "Apoio à conformidade legal",
@@ -160,6 +170,82 @@ export const services: Service[] = [
       { step: "Documentação", description: "Elaboração e organização de documentos exigidos" },
       { step: "Acompanhamento", description: "Suporte em fiscalizações e atualizações normativas" }
     ]
+  },
+  {
+    slug: "importacao-exportacao",
+    icon: Ship,
+    title: "Assessoria Regulatória para Importação e Exportação",
+    menuTitle: "Importação e Exportação",
+    seoTitle: "Assessoria Regulatória para Importação e Exportação",
+    description: "Regularização de importadores e produtos, análise documental, adequação de rotulagem e suporte técnico para operações de comércio exterior.",
+    fullDescription: "Importe e exporte com planejamento regulatório. A Viabilizze apoia empresas na avaliação das exigências aplicáveis à entrada e saída de produtos, com especialização em alimentos e bebidas. Analisamos a regularidade do estabelecimento, a categoria e composição do produto, os documentos e o rótulo antes do embarque ou diante de pendências. Quando necessário, articulamos a atuação de parceiros de comércio exterior e profissionais habilitados.",
+    audience: "Importadores, exportadores, distribuidores, fabricantes estrangeiros que pretendem comercializar no Brasil e indústrias brasileiras que buscam novos mercados. A avaliação de outras categorias, inclusive produtos sujeitos ao INMETRO, depende do escopo e da competência técnica necessária.",
+    features: ["Regularização de empresas importadoras", "Importação de alimentos e bebidas", "Enquadramento ANVISA e MAPA", "Análise documental pré-embarque", "Rotulagem para importação e exportação", "Suporte técnico para cargas retidas", "Avaliação de conformidade INMETRO quando aplicável", "Integração com parceiros de comércio exterior"],
+    benefits: ["Identificação antecipada de pendências", "Menor exposição a retrabalho e atrasos", "Clareza sobre as responsabilidades de cada etapa", "Documentação técnica organizada", "Planejamento integrado à viabilidade da operação", "Acompanhamento de demandas regulatórias"],
+    process: [
+      { step: "Diagnóstico da operação", description: "Identificação do produto, origem, destino, finalidade comercial, situação do importador e estágio da operação." },
+      { step: "Enquadramento regulatório", description: "Mapeamento do órgão competente e das exigências pertinentes ao produto e ao estabelecimento." },
+      { step: "Revisão técnica e documental", description: "Avaliação de fichas técnicas, composição, certificados, rótulos e documentos disponíveis, conforme o caso." },
+      { step: "Plano de regularização", description: "Priorização de pendências, ajustes e encaminhamentos com a equipe de comércio exterior." },
+      { step: "Acompanhamento", description: "Suporte técnico a exigências e documentos durante o processo, sem substituir o despacho aduaneiro ou garantir a liberação da carga." }
+    ],
+    faq: [
+      { question: "A Viabilizze pode ajudar antes do primeiro embarque?", answer: "Sim. A análise prévia permite identificar documentos, adequações de produto, rotulagem e requisitos do importador antes da negociação e do envio." },
+      { question: "Minha mercadoria está retida. Vocês podem ajudar?", answer: "Podemos avaliar tecnicamente os apontamentos e organizar as providências dentro do escopo contratado, em articulação com os responsáveis aduaneiros e jurídicos, quando necessário. A decisão de liberação cabe à autoridade competente." },
+      { question: "Qual órgão regula meu produto importado?", answer: "Depende da categoria, finalidade e características do produto. A avaliação verifica as exigências aplicáveis, incluindo ANVISA, MAPA ou INMETRO quando pertinente." }
+    ],
+    related: [{ label: "Assessoria Regulatória ANVISA", href: "/servicos/assessoria-regulatoria/anvisa" }, { label: "Assessoria Regulatória MAPA", href: "/servicos/assessoria-regulatoria/mapa" }, { label: "Legalização de Empresas e Indústrias", href: "/servicos/legalizacao-empresas-industrias" }],
+    references: [{ label: "MAPA: importação de bebidas", href: "https://www.gov.br/agricultura/pt-br/assuntos/inspecao/produtos-vegetal/registro-importacao-e-exportacao-1/importacao/importacao-de-bebidas-vinho-e-derivados-da-uva-e-do-vinho" }, { label: "INMETRO: anuência para importação", href: "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/anuencia-para-importacao/formas-de-verificar-se-a-mercadoria-requer-anuencia-do-inmetro" }]
+  },
+  {
+    slug: "legalizacao-empresas-industrias",
+    icon: Building2,
+    title: "Legalização e Regularização de Empresas e Indústrias",
+    menuTitle: "Legalização de Empresas e Indústrias",
+    seoTitle: "Legalização de Empresas e Indústrias",
+    description: "Diagnóstico de regularidade, análise técnica de CNAE, licenças, alvarás e documentação para implantação ou regularização de operações industriais.",
+    fullDescription: "A Viabilizze auxilia empresas em implantação, expansão ou funcionamento a estruturar sua regularização. A partir das atividades previstas ou realizadas, avaliamos os documentos existentes, identificamos licenças e autorizações pertinentes e organizamos um plano de adequação. O trabalho integra requisitos municipais, estaduais, sanitários, ambientais e regulatórios, com acompanhamento documental e parceiros habilitados quando necessário.",
+    audience: "Empreendedores que pretendem abrir uma indústria, empresas que precisam revisar ou renovar licenças, importadores e negócios em expansão ou mudança de endereço, processo ou atividade.",
+    features: ["Análise de regularidade empresarial", "Compatibilidade técnica de CNAE com a atividade", "Licenças e alvarás municipais", "Licenciamento sanitário", "Acompanhamento de licenciamento ambiental e CETESB", "Suporte documental para AVCB e CLCB", "Regularização de estabelecimentos ANVISA e MAPA", "Controle de vencimentos e renovações", "Articulação com parceiros técnicos habilitados"],
+    benefits: ["Visão consolidada da regularidade da empresa", "Priorização de pendências e investimentos", "Planejamento da implantação ou expansão", "Organização de responsabilidades e prazos", "Redução de riscos documentais e operacionais", "Acompanhamento das etapas contratadas"],
+    process: [
+      { step: "Levantamento empresarial", description: "Identificação de atividades, endereço, instalações e documentos disponíveis." },
+      { step: "Diagnóstico documental", description: "Avaliação de licenças, cadastros e compatibilidade técnica das atividades; indicações de CNAE são validadas com o contador." },
+      { step: "Matriz de requisitos", description: "Identificação das autorizações pertinentes e das dependências entre etapas, conforme atividade e localização." },
+      { step: "Adequação e encaminhamento", description: "Organização documental e apoio em solicitações, com profissionais habilitados nas atribuições específicas." },
+      { step: "Acompanhamento e renovação", description: "Monitoramento de pendências, prazos e providências acordadas." }
+    ],
+    faq: [
+      { question: "A Viabilizze atende empresas que já estão funcionando?", answer: "Sim. Podemos analisar os documentos existentes e identificar prioridades de regularização, sem presumir que todas as empresas tenham as mesmas obrigações." },
+      { question: "Vocês fazem a análise de CNAE?", answer: "Avaliamos a compatibilidade técnica da atividade com os códigos cadastrados ou pretendidos. A definição cadastral e tributária deve ser validada pelo contador responsável." },
+      { question: "Vocês emitem licenças e assinam projetos de engenharia?", answer: "Apoiamos a documentação e o acompanhamento. A emissão compete ao órgão competente; projetos, laudos e assinaturas sujeitos a habilitação são encaminhados a profissionais parceiros." }
+    ],
+    related: [{ label: "Regulatórios Diversos e Licenciamentos", href: "/servicos/assessoria-regulatoria/diversos" }, { label: "Avaliação e Adequação Técnica", href: "/servicos/avaliacao-tecnica" }, { label: "Assessoria Regulatória", href: "/servicos/assessoria-regulatoria" }]
+  },
+  {
+    slug: "assessoria-fiscalizacoes",
+    icon: ShieldAlert,
+    title: "Assessoria Técnica para Fiscalizações e Adequações Regulatórias",
+    menuTitle: "Assessoria para Fiscalizações",
+    seoTitle: "Assessoria Técnica para Fiscalizações Industriais",
+    description: "Preparação preventiva para fiscalizações, revisão de documentos e controles, suporte técnico diante de notificações e plano de adequação.",
+    fullDescription: "A Viabilizze apoia indústrias na preparação para fiscalizações e no tratamento técnico de pendências apontadas por órgãos competentes. Integramos análise documental, avaliação de processos e organização de evidências para identificar não conformidades e estruturar ações corretivas e preventivas. O acompanhamento técnico pode incluir a preparação para inspeções sanitárias, MAPA e demais órgãos pertinentes à operação.",
+    audience: "Indústrias que desejam prevenir irregularidades, preparar-se para inspeções e auditorias ou organizar respostas técnicas a notificações, autos e exigências regulatórias.",
+    features: ["Diagnóstico preventivo de conformidade", "Revisão de licenças, manuais, POPs e registros", "Auditorias internas e verificação de controles", "Preparação técnica para fiscalizações MAPA e ANVISA", "Análise técnica de apontamentos e notificações", "Planos de ação corretiva e preventiva", "Acompanhamento de exigências e evidências", "Verificação da eficácia das adequações"],
+    benefits: ["Identificação de riscos antes de inspeções", "Clareza sobre pendências e ações prioritárias", "Organização de evidências de conformidade", "Fortalecimento dos controles internos", "Prevenção de recorrências", "Suporte técnico às equipes responsáveis"],
+    process: [
+      { step: "Triagem da demanda", description: "Entendimento do contexto, órgão responsável, documentos, apontamentos e prazos informados." },
+      { step: "Avaliação técnica", description: "Revisão das rotinas, registros, requisitos aplicáveis e evidências disponíveis." },
+      { step: "Plano de adequação", description: "Estruturação de ações, responsáveis, prazos e evidências para tratar as pendências." },
+      { step: "Acompanhamento", description: "Apoio técnico à implementação e à organização da documentação pertinente." },
+      { step: "Verificação preventiva", description: "Avaliação das ações realizadas e oportunidades de prevenir novas não conformidades." }
+    ],
+    faq: [
+      { question: "Posso solicitar assessoria antes de receber uma fiscalização?", answer: "Sim. A preparação preventiva permite avaliar a situação existente e priorizar adequações a partir da realidade da indústria." },
+      { question: "A Viabilizze presta defesa jurídica contra autos de infração?", answer: "O serviço é técnico: análise de apontamentos, evidências e planos de ação. Defesas jurídicas e medidas processuais devem ser conduzidas por profissionais habilitados." },
+      { question: "O acompanhamento garante a aprovação na fiscalização?", answer: "Não. A decisão é da autoridade competente. Nosso trabalho busca melhorar a preparação, a organização documental e a conformidade dentro do escopo contratado." }
+    ],
+    related: [{ label: "Avaliação e Adequação Técnica", href: "/servicos/avaliacao-tecnica" }, { label: "Sistemas de Qualidade e Certificações", href: "/servicos/sistema-qualidade" }, { label: "Assessoria Regulatória", href: "/servicos/assessoria-regulatoria" }]
   },
   {
     slug: "rotulagem",
@@ -209,12 +295,13 @@ export const services: Service[] = [
   {
     slug: "sistema-qualidade",
     icon: Shield,
-    title: "Sistema de Qualidade",
+    title: "Sistemas de Qualidade e Certificações",
+    seoTitle: "Sistemas de Qualidade e Certificações Industriais",
     description: "Implementação de sistemas de gestão da qualidade e segurança de bebidas conforme padrões internacionais.",
-    features: ["Boas Práticas de Fabricação", "APPCC", "ISO 22000", "FSSC 22000", "IFS", "E outras"],
-    fullDescription: "Implementamos sistemas de gestão da qualidade e segurança de bebidas reconhecidos internacionalmente. Nossa expertise abrange desde as Boas Práticas de Fabricação obrigatório até certificações como ISO 22000, APPCC e FSSC 22000, preparando sua empresa para atender os mais exigentes requisitos de clientes e mercados.",
+    features: ["Boas Práticas de Fabricação (BPF)", "APPCC / HACCP", "ISO 22000", "FSSC 22000", "IFS", "FSC (quando aplicável)", "Programas de autocontrole", "Auditorias internas e preparação para certificação"],
+    fullDescription: "Apoiamos a implementação e melhoria de sistemas de gestão da qualidade e segurança de alimentos e bebidas, desde as Boas Práticas de Fabricação e APPCC até a preparação para auditorias de certificação ISO 22000, FSSC 22000 e IFS. Também avaliamos demandas de FSC relacionadas ao escopo da empresa e articulamos apoio especializado quando necessário. A concessão de certificados é de responsabilidade dos organismos certificadores competentes.",
     benefits: [
-      "Segurança de bebidas garantida",
+      "Fortalecimento da segurança de alimentos e bebidas",
       "Qualidade de Processos",
       "Acesso a novos mercados e clientes",
       "Melhoria da gestão operacional",
@@ -254,28 +341,36 @@ export const services: Service[] = [
   {
     slug: "avaliacao-tecnica",
     icon: ClipboardCheck,
-    title: "Avaliação Técnica Industrial",
-    description: "Análise completa das instalações e processos para identificar oportunidades de melhoria e adequações necessárias.",
-    features: ["Diagnóstico completo", "Relatório técnico", "Plano de adequação"],
-    fullDescription: "A Avaliação Técnica Industrial é um diagnóstico completo das suas instalações, processos e práticas. Nossa equipe realiza uma análise criteriosa de todos os aspectos técnicos, identificando não conformidades, riscos e oportunidades de melhoria, entregando um relatório detalhado com plano de ação priorizado.",
+    title: "Avaliação, Adequação e Acompanhamento Técnico Industrial",
+    menuTitle: "Avaliação e Adequação Técnica",
+    seoTitle: "Avaliação e Adequação Técnica Industrial",
+    description: "Diagnóstico de instalações, processos e documentação, plano de adequação e acompanhamento técnico das melhorias industriais.",
+    fullDescription: "A Viabilizze realiza a avaliação técnica de instalações, processos e práticas industriais e acompanha as adequações identificadas. A partir da análise documental e operacional, levantamos não conformidades, riscos e oportunidades de melhoria, elaboramos um plano de ação priorizado e apoiamos sua implementação conforme o escopo contratado.",
+    audience: "Indústrias em implantação, expansão ou funcionamento que buscam identificar irregularidades, organizar processos e documentação, preparar-se para fiscalizações ou manter acompanhamento técnico contínuo.",
+    features: ["Diagnóstico documental e operacional", "Avaliação de instalações e processos", "Mapeamento de riscos e não conformidades", "Relatório técnico e plano de adequação", "Acompanhamento da implementação", "Monitoramento de evidências e indicadores"],
     benefits: [
       "Visão clara da situação atual",
       "Identificação de riscos e oportunidades",
       "Priorização de investimentos",
-      "Base para planejamento estratégico",
-      "Preparação para auditorias e certificações"
+      "Acompanhamento da execução do plano",
+      "Preparação para auditorias e certificações",
+      "Fortalecimento da conformidade operacional"
     ],
     process: [
-      { step: "Planejamento", description: "Definição do escopo e áreas a serem avaliadas" },
-      { step: "Visita Técnica", description: "Inspeção detalhada das instalações e processos" },
-      { step: "Análise Documental", description: "Verificação de registros, procedimentos e licenças" },
-      { step: "Relatório Técnico", description: "Elaboração de documento com achados e evidências" },
-      { step: "Plano de Adequação", description: "Definição de ações, responsáveis e prazos" }
-    ]
+      { step: "Diagnóstico técnico", description: "Definição do escopo, avaliação das instalações, processos, documentos e licenças." },
+      { step: "Mapeamento de irregularidades", description: "Identificação de riscos, não conformidades e oportunidades de melhoria com base nas evidências." },
+      { step: "Plano de adequação", description: "Elaboração de relatório e definição de ações, responsáveis, prioridades e prazos." },
+      { step: "Implementação e acompanhamento", description: "Apoio técnico à execução das melhorias, articulando parceiros habilitados quando necessário." },
+      { step: "Monitoramento da conformidade", description: "Verificação do progresso, evidências e eficácia das ações no período contratado." }
+    ],
+    faq: [
+      { question: "É possível contratar apenas a avaliação inicial?", answer: "Sim. O diagnóstico e o plano de ação podem ser contratados separadamente do acompanhamento da implementação." },
+      { question: "O acompanhamento pode ser contínuo?", answer: "Sim. O formato pode ser definido por etapas, entregas ou acompanhamento periódico, conforme as necessidades da empresa." }
+    ],
+    related: [{ label: "Assessoria para Fiscalizações", href: "/servicos/assessoria-fiscalizacoes" }, { label: "Legalização de Empresas e Indústrias", href: "/servicos/legalizacao-empresas-industrias" }, { label: "Sistemas de Qualidade e Certificações", href: "/servicos/sistema-qualidade" }]
   },
 ]
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find(service => service.slug === slug)
 }
-
