@@ -36,10 +36,10 @@ export function BlogSection() {
           <div className="max-w-3xl">
             <p className="flex items-center gap-2 text-sm font-semibold text-primary uppercase tracking-wider mb-3"><BookOpen className="size-4" aria-hidden="true" />Viabilizze Blog</p>
             <h2 id="blog-home-title" className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">Informação para <span className="text-primary">sua indústria</span></h2>
-            <p className="text-lg text-muted-foreground max-w-2xl">Guias técnicos sobre importação, regularização, fiscalização, desenvolvimento de produtos e gestão industrial de alimentos e bebidas.</p>
+            <p className="text-lg text-muted-foreground max-w-2xl">Guias técnicos sobre importação, legalização, licenciamentos, fiscalização, desenvolvimento de produtos e gestão industrial de alimentos e bebidas.</p>
           </div>
           <Link href="/blog" className="inline-flex shrink-0 self-start lg:self-auto items-center gap-2 bg-primary text-primary-foreground rounded-lg px-5 py-3 text-sm font-semibold hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-            Ver todos os artigos <ArrowRight className="size-4" aria-hidden="true" />
+            Ver todos os {articles.length} artigos <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

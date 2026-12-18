@@ -21,7 +21,7 @@ export const regulatoryArticles: BlogArticle[] = [
     ],
     sources: [s.mapaEstabelecimento, s.mapaProduto, s.mapaPadroes],
     services: [l.legalizacao, l.mapa, l.industrial, l.viabilidade],
-    related: ["registro-de-bebidas-no-mapa-sipeagro", "viabilidade-industria-de-bebidas", "co-packer-terceirizacao-de-bebidas"],
+    related: ["registro-de-bebidas-no-mapa-sipeagro", "licencas-para-abrir-fabrica", "como-regularizar-industria-em-funcionamento"],
   },
   {
     slug: "como-regularizar-alimentos-na-anvisa",

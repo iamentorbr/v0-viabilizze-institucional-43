@@ -23,7 +23,7 @@ export const businessArticles: BlogArticle[] = [
     ],
     sources: [s.anvisaValidade, s.anvisaNovos, s.mapaPadroes, s.anvisaRotulagem],
     services: [l.desenvolvimento, l.copacker, l.rotulagem],
-    related: ["co-packer-terceirizacao-de-bebidas", "viabilidade-industria-de-bebidas", "rotulagem-de-alimentos-e-bebidas"],
+    related: ["desenvolvimento-produtos-laboratorios-terceirizados", "co-packer-terceirizacao-de-bebidas", "viabilidade-industria-de-bebidas"],
   },
   {
     slug: "co-packer-terceirizacao-de-bebidas",
@@ -67,6 +67,6 @@ export const businessArticles: BlogArticle[] = [
     ],
     sources: [s.mapaEstabelecimento, s.mapaPadroes, s.anvisaRegularizacao],
     services: [l.viabilidade, l.industrial, l.copacker],
-    related: ["co-packer-terceirizacao-de-bebidas", "desenvolvimento-de-produtos-bebidas", "como-legalizar-fabrica-de-bebidas-no-mapa"],
+    related: ["co-packer-terceirizacao-de-bebidas", "diferenca-assessoria-consultoria-industrial", "licencas-para-abrir-fabrica"],
   },
 ]

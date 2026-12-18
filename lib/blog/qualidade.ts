@@ -21,7 +21,7 @@ export const qualityArticles: BlogArticle[] = [
     ],
     sources: [s.mapaFiscalizacao, s.anvisaControle, s.anvisaFiscalizacao, s.anvisaRecolhimento],
     services: [l.fiscalizacoes, l.avaliacao, l.qualidade, l.treinamento],
-    related: ["programas-de-autocontrole-boas-praticas-industria", "como-legalizar-fabrica-de-bebidas-no-mapa", "rotulagem-de-alimentos-e-bebidas"],
+    related: ["adequacao-tecnica-industrial", "programas-de-autocontrole-boas-praticas-industria", "como-regularizar-industria-em-funcionamento"],
   },
   {
     slug: "programas-de-autocontrole-boas-praticas-industria",
@@ -43,7 +43,7 @@ export const qualityArticles: BlogArticle[] = [
     ],
     sources: [s.mapaAutocontrole, s.anvisaControle, s.anvisaFiscalizacao, s.anvisaRecolhimento],
     services: [l.qualidade, l.fiscalizacoes, l.avaliacao, l.treinamento, l.producao],
-    related: ["fiscalizacao-mapa-anvisa-industria-alimentos-bebidas", "desenvolvimento-de-produtos-bebidas", "co-packer-terceirizacao-de-bebidas"],
+    related: ["fiscalizacao-mapa-anvisa-industria-alimentos-bebidas", "adequacao-tecnica-industrial", "certificacao-fsc-empresas"],
   },
   {
     slug: "rotulagem-de-alimentos-e-bebidas",

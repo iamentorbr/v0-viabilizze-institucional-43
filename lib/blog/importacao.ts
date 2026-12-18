@@ -21,7 +21,7 @@ export const importArticles: BlogArticle[] = [
     ],
     sources: [s.mapaImportacao, s.mapaPadroes, s.siscomex],
     services: [l.importacao, l.mapa, l.rotulagem, l.viabilidade],
-    related: ["importacao-de-alimentos-anvisa", "mapa-ou-anvisa-qual-orgao-regula-alimentos-e-bebidas", "rotulagem-de-alimentos-e-bebidas"],
+    related: ["carga-retida-na-alfandega-o-que-fazer", "importacao-de-alimentos-anvisa", "como-legalizar-empresa-importadora"],
   },
   {
     slug: "importacao-de-alimentos-anvisa",
@@ -43,6 +43,6 @@ export const importArticles: BlogArticle[] = [
     ],
     sources: [s.anvisaImportacao, s.anvisaRegularizacao, s.anvisaNovos, s.siscomex],
     services: [l.importacao, l.anvisa, l.rotulagem, l.regulatory],
-    related: ["como-importar-bebidas-para-o-brasil", "como-regularizar-alimentos-na-anvisa", "mapa-ou-anvisa-qual-orgao-regula-alimentos-e-bebidas"],
+    related: ["como-importar-bebidas-para-o-brasil", "como-legalizar-empresa-importadora", "inmetro-importacao-produtos-regulamentados"],
   },
 ]
