@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight, BookOpen, Clock3, ChevronRight } from "lucide-react"
 import { articles, articleHref, readingTime } from "@/lib/blog"
 import type { BlogArticle, BlogCategory } from "@/lib/blog/types"
+import { HomePhoto, type HomePhotoName } from "@/components/home-photo"
 
 const categories: Record<BlogCategory, string> = {
   "Importação": "border-l-primary",
@@ -10,9 +11,19 @@ const categories: Record<BlogCategory, string> = {
   "Desenvolvimento e negócios": "border-l-[#a64b1c]",
 }
 
-export function BlogCard({ article }: { article: BlogArticle }) {
+const homeArticlePhotos: Record<string, HomePhotoName> = {
+  "carga-retida-na-alfandega-o-que-fazer": "importacao",
+  "como-regularizar-industria-em-funcionamento": "industria",
+  "adequacao-tecnica-industrial": "regulatorio",
+  "desenvolvimento-produtos-laboratorios-terceirizados": "laboratorio",
+  "como-legalizar-empresa-importadora": "planejamento",
+  "licencas-para-abrir-fabrica": "contato",
+}
+
+export function BlogCard({ article, homePhoto = false }: { article: BlogArticle; homePhoto?: boolean }) {
   return (
     <article className={`group flex flex-col rounded-xl border border-border border-l-4 ${categories[article.category]} bg-card p-5 sm:p-6 transition-shadow hover:shadow-md`}>
+      {homePhoto && <HomePhoto name={homeArticlePhotos[article.slug] ?? "planejamento"} className="h-28 sm:h-32 w-full mb-4" />}
       <div className="flex flex-wrap gap-2 items-center justify-between mb-4">
         <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{article.category}</span>
         <span className="flex items-center gap-1 text-xs text-muted-foreground"><Clock3 className="size-3.5" aria-hidden="true" />{readingTime(article)} min</span>
@@ -43,7 +54,7 @@ export function BlogSection() {
           </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {articles.slice(0, 6).map(article => <BlogCard key={article.slug} article={article} />)}
+          {articles.slice(0, 6).map(article => <BlogCard key={article.slug} article={article} homePhoto />)}
         </div>
       </div>
     </section>
